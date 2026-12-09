@@ -1,6 +1,25 @@
 # Search API evaluation
 
-A small harness that measures how much each web search API helps a model answer questions, plus search latency and cost.
+> **📄 Read the report: [Search API Evaluation: Keenable for Low-Latency Agents](Search_API_Evaluation_Aadi_Agrawal_Keenable.pdf)** (PDF, 4 pages, November 24, 2026)
+
+The report compares four web search APIs (Keenable, Exa, Parallel and Tavily) as the search tool behind a small, fast answer model, on 360 questions covering single facts, multi-step research and events from the past three weeks. It recommends Keenable realtime for latency- and cost-sensitive agents: it came within 2 points of the most accurate provider at about 5× the speed and roughly half the cost per question.
+
+| Setup | Accuracy (360 questions) | Search latency, median / p95 | Cost per 1,000 questions |
+|---|---|---|---|
+| Keenable realtime | 86.4% | 257 ms / 516 ms | $4.11 |
+| Keenable pro | 85.8% | 278 ms / 1,095 ms | $4.23 |
+| Parallel (basic) | 88.3% | 1,288 ms / 1,921 ms | $6.12 |
+| Exa (auto) | 87.8% | 1,330 ms / 3,327 ms | $8.50 |
+| Tavily (basic) | 68.3% | 1,758 ms / 3,486 ms | $8.37 |
+| No search (model only) | 43.3% | — | $0.32 |
+
+Costs are search list prices plus answer-model tokens. The report covers per-benchmark results, why Keenable trails on multi-step questions, and a pilot plan.
+
+![Accuracy by benchmark, search latency and cost per provider](results/summary.png)
+
+## The harness
+
+The rest of this README covers the code that produced these results: a small harness that measures how much each web search API helps a model answer questions, plus search latency and cost.
 
 Every provider gets the same question as its query, returns 10 results capped at 10,000 characters each, and goes through the same formatter and answer prompt. `gpt-6-luna` answers and `gpt-6.2-sol` grades with each benchmark's original grading prompt.
 
