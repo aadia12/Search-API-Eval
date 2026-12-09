@@ -15,8 +15,6 @@ The report compares four web search APIs (Keenable, Exa, Parallel and Tavily) as
 
 Costs are search list prices plus answer-model tokens. The report covers per-benchmark results, why Keenable trails on multi-step questions, and a pilot plan.
 
-![Accuracy by benchmark, search latency and cost per provider](results/summary.png)
-
 ## The harness
 
 The rest of this README covers the code that produced these results: a small harness that measures how much each web search API helps a model answer questions, plus search latency and cost.
